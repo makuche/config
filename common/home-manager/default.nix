@@ -1,7 +1,6 @@
 {
   config,
   pkgs,
-  lib,
   nixpkgs-terraform,
   nixpkgs-dotnet,
   extras,
@@ -392,11 +391,6 @@ in {
         done
       }
       export EDITOR=nvim
-
-      # re-attach or start tmux session on new shell (not within Rex)
-      if [[ -z "$TMUX" && -z "$REX_SESSION" ]]; then
-        tmux attach -t main 2>/dev/null || tmux new -s main
-      fi
 
       # zoxide must be initialized last so its `cd` hook isn't shadowed
       eval "$(zoxide init zsh)"
